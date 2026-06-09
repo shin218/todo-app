@@ -1,11 +1,11 @@
 package io.github.shin218.todo_app.domain;
 
 import java.time.LocalDateTime;
-
 import jakarta.persistence.*;
 import lombok.*;
 
 
+@ToString
 @Builder
 @AllArgsConstructor
 @Getter
@@ -24,6 +24,14 @@ public class Todo {
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
+    }
+
+    public void updateContent(String content) {
+        this.content = content;
+    }
+
+    public void toggleCompleted() {
+        this.completed = !this.completed;
     }
 
 }
