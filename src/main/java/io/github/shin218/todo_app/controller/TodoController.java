@@ -16,6 +16,9 @@ import io.github.shin218.todo_app.domain.Todo;
 import io.github.shin218.todo_app.service.TodoService;
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
 
 @RestController
 @RequestMapping("/todos")
@@ -26,7 +29,7 @@ public class TodoController {
 
     // Todo 단건 조회(id별)
     @GetMapping("/{id}")
-    public Todo selectById(@PathVariable Long id) {
+    public Todo selectById(@PathVariable("id") Long id) {
         return todoService.selectById(id);
     }
 
@@ -38,6 +41,7 @@ public class TodoController {
 
     // Todo 생성
     @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
     public Todo create(@RequestBody Map<String, String> body) {
         String content = body.get("content");
         return todoService.create(content);
@@ -45,20 +49,20 @@ public class TodoController {
 
     // Todo 수정
     @PutMapping("/{id}/content")
-    public Todo updateContent(@PathVariable Long id, @RequestBody Map<String, String> body) {
+    public Todo updateContent(@PathVariable("id") Long id, @RequestBody Map<String, String> body) {
         String content = body.get("content");
         return todoService.updateContent(id, content);
     }
 
     // Todo 완료/미완료 flag
     @PutMapping("/{id}/toggle")
-    public Todo toggleCompleted(@PathVariable Long id) {
+    public Todo toggleCompleted(@PathVariable("id") Long id) {
         return todoService.toggleCompleted(id);
     }
 
     // Todo 삭제
     @DeleteMapping("/{id}")
-    public void deleteById(@PathVariable Long id) {
+    public void deleteById(@PathVariable("id") Long id) {
         todoService.deleteById(id);
     }
 

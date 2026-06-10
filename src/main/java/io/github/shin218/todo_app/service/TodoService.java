@@ -29,11 +29,7 @@ public class TodoService {
         Todo todo = Todo.builder()
             .content(content)
             .build();
-        
-        System.out.println("content: " + content);    
-        System.out.println("todo: " + todo.toString());    
         todoRepository.save(todo);
-
         return todo;
     }
 

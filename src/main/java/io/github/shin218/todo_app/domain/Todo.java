@@ -7,9 +7,9 @@ import lombok.*;
 
 @ToString
 @Builder
-@AllArgsConstructor
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor
 @Entity
 @Table(name = "todos")
 public class Todo {
